@@ -34,10 +34,6 @@ public class OffViewer : MonoBehaviour
     {
         // Exercice 1
         current = OffMesh.Load(InputPath);
-        Debug.Log($"Chargé {fileName} : {current.vertices.Count} sommets, {current.triangles.Count} triangles");
-
-        // Exercice 2
-        Debug.Log("Centre de gravité avant : " + current.ComputeCentre());
         if (centerMesh)
         {
             current.Center();
@@ -45,11 +41,9 @@ public class OffViewer : MonoBehaviour
         }
 
         // Exercice 3
-        Debug.Log("Plus grande coordonnée (abs) avant : " + current.ComputeMaxAbsCoordinate());
         if (normalizeMesh)
         {
             current.Normalize();
-            Debug.Log("Plus grande coordonnée (abs) après : " + current.ComputeMaxAbsCoordinate() + " (doit être 1)");
         }
 
         // Exercice 4
