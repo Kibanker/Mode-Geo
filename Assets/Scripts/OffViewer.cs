@@ -37,7 +37,6 @@ public class OffViewer : MonoBehaviour
         if (centerMesh)
         {
             current.Center();
-            Debug.Log("Centre de gravité après : " + current.ComputeCentre() + " (doit être ~ 0,0,0)");
         }
 
         // Exercice 3
@@ -57,7 +56,7 @@ public class OffViewer : MonoBehaviour
     /// </summary>
     public void Show()
     {
-        if (current == null) { Debug.LogWarning("Rien à afficher, fais d'abord 'Load and show'."); return; }
+        if (current == null) { Debug.LogWarning("Rien à afficher, faire d'abord 'Load and show'."); return; }
 
         Mesh mesh = current.ToUnityMesh(flatShading);
         mesh.name = fileName;
@@ -78,7 +77,7 @@ public class OffViewer : MonoBehaviour
     /// </summary>
     public void RemoveFaces()
     {
-        if (current == null) { Debug.LogWarning("Charge d'abord un maillage."); return; }
+        if (current == null) { Debug.LogWarning("Charger d'abord un maillage."); return; }
 
         int v0 = current.vertices.Count;
         int f0 = current.triangles.Count;
@@ -86,8 +85,6 @@ public class OffViewer : MonoBehaviour
         current.RemoveRandomFaces(facesToRemove);
         current.ComputeNormals(); // les normales doivent être recalculées
 
-        Debug.Log($"Avant : {v0} sommets / {f0} faces -> Après : " +
-                  $"{current.vertices.Count} sommets / {current.triangles.Count} faces");
         Show();
     }
 
@@ -100,6 +97,5 @@ public class OffViewer : MonoBehaviour
         if (current == null) { Debug.LogWarning("Rien à exporter."); return; }
 
         current.Save(OutputPath);
-        Debug.Log("Exporté vers : " + Path.GetFullPath(OutputPath));
     }
 }
