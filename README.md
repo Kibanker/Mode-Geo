@@ -13,7 +13,7 @@ L'autre, `OffViewer`, est responsable de la visualisation du maillage.
 
 1. Ouvrir Unity.
 2. Ajouter un Empty GameObject, lui attribuer un Mesh Filter et un Mesh Renderer.
-3. Ajouter le script `OffViewer`.
+3. Ajouter le script `OffViewer` au GameObject précédemment crée.
 4. Modifier les paramètres souhaités depuis l'Inspector.
 
 Les meshes sont ainsi générés et modifiés grâce aux fichiers .off à partir des paramètres définis par l'utilisateur.
